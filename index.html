@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crème & Co. — Artisan Cake Studio</title>
+
+  <meta name="description" content="Crème & Co. is a bespoke artisan cake studio crafting celebration cakes, seasonal tarts, and hand-decorated confections for life's sweetest moments." />
+  <meta name="keywords" content="artisan cake, custom cake, celebration cake, wedding cake, birthday cake, bespoke bakery" />
+  <meta property="og:title" content="Crème & Co. — Artisan Cake Studio" />
+  <meta property="og:description" content="Bespoke celebration cakes crafted with intention. Order yours today." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#2C1A0E" />
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream:    #F7F0E6;
+      --cream-dk: #EDE0CC;
+      --terracotta: #C4633A;
+      --terra-lt:   #D9845E;
+      --espresso:   #2C1A0E;
+      --mocha:      #5A3825;
+      --blush:      #F2C9B0;
+      --sage:       #8A9E80;
+      --white:      #FFFDF9;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1);
+
+      --section-pad: clamp(5rem, 10vw, 9rem);
+      --container: min(1200px, 92vw);
+    }
+
+    /* =============================
+       RESET & BASE
+    ============================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--cream);
+      color: var(--espresso);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      background-size: 200px;
+      opacity: 0.4;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    h1,h2,h3,h4 {
+      font-family: var(--font-display);
+      line-height: 1.15;
+      font-weight: 400;
+    }
+
+    /* Focus styles for accessibility */
+    :focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 3px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--espresso);
+      color: var(--cream);
+      padding: 0.5rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      z-index: 10000;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* Reveal animation utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.22s; }
+    .reveal-delay-3 { transition-delay: 0.34s; }
+    .reveal-delay-4 { transition-delay: 0.46s; }
+
+    /* =============================
+       NAV
+    ============================== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.25rem clamp(1.5rem, 5vw, 4rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s var(--ease-out), box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(247,240,230,0.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(44,26,14,0.08);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.01em;
+      color: var(--espresso);
+    }
+    .nav-logo span { color: var(--terracotta); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--mocha);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--terracotta); }
+
+    .nav-cta {
+      background: var(--espresso);
+      color: var(--cream) !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 100px;
+      font-size: 0.8rem !important;
+      letter-spacing: 0.08em !important;
+      transition: background 0.2s, transform 0.2s !important;
+    }
+    .nav-cta:hover {
+      background: var(--terracotta) !important;
+      color: var(--white) !important;
+      transform: translateY(-1px);
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--espresso);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--espresso);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6vw, 3rem);
+      color: var(--cream);
+      font-style: italic;
+    }
+    .mobile-menu a:hover { color: var(--terra-lt); }
+
+    /* =============================
+       HERO
+    ============================== */
+    #hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding-top: 5rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-content {
+      padding: clamp(3rem, 8vw, 7rem) clamp(1.5rem, 5vw, 5rem);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 2.5rem;
+      height: 1px;
+      background: var(--terracotta);
+    }
+
+    .hero-title {
+      font-size: clamp(3.2rem, 6.5vw, 6rem);
+      color: var(--espresso);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em {
+      color: var(--terracotta);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      color: var(--mocha);
+      max-width: 44ch;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--terracotta);
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      border-radius: 100px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(196,99,58,0.35);
+    }
+    .btn-primary:hover {
+      background: var(--espresso);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(44,26,14,0.25);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--espresso);
+      padding: 0.9rem 2rem;
+      border-radius: 100px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      border: 1.5px solid var(--espresso);
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-ghost:hover {
+      background: var(--espresso);
+      color: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      height: 100%;
+      min-height: 100svh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image-wrap {
+      position: absolute;
+      inset: 0;
+      background: var(--blush);
+    }
+
+    /* SVG placeholder cake illustration */
+    .hero-illustration {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, var(--blush) 0%, var(--cream-dk) 60%, var(--terra-lt) 100%);
+    }
+
+    .cake-svg {
+      width: clamp(260px, 40%, 420px);
+      filter: drop-shadow(0 20px 60px rgba(44,26,14,0.25));
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-14px); }
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 2.5rem;
+      left: -1.5rem;
+      background: var(--white);
+      border-radius: 1rem;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 8px 40px rgba(44,26,14,0.15);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      max-width: 240px;
+    }
+    .hero-badge-icon { font-size: 2rem; }
+    .hero-badge-text { font-size: 0.8rem; line-height: 1.4; }
+    .hero-badge-text strong { display: block; font-weight: 500; font-size: 0.85rem; color: var(--espresso); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--mocha);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 2.5rem;
+      background: var(--mocha);
+      animation: scroll-pulse 2s ease-in-out infinite;
+    }
+    @keyframes scroll-pulse {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.5); opacity: 0.4; }
+    }
+
+    /* =============================
+       MARQUEE STRIP
+    ============================== */
+    .marquee-strip {
+      background: var(--espresso);
+      color: var(--cream);
+      padding: 1rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-inner {
+      display: inline-flex;
+      gap: 0;
+      animation: marquee 24s linear infinite;
+    }
+    .marquee-inner:hover { animation-play-state: paused; }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0 2.5rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+    .marquee-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      flex-shrink: 0;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* =============================
+       ABOUT
+    ============================== */
+    #about {
+      padding: var(--section-pad) 0;
+      overflow: hidden;
+    }
+
+    .about-container {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: clamp(3rem, 7vw, 7rem);
+      align-items: center;
+      padding: 0 clamp(1.5rem, 5vw, 3rem);
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-img-main {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: 2rem;
+      background: linear-gradient(135deg, var(--blush) 0%, var(--terra-lt) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .about-img-accent {
+      position: absolute;
+      bottom: -2rem;
+      right: -2rem;
+      width: 55%;
+      aspect-ratio: 1;
+      border-radius: 1.5rem;
+      background: var(--espresso);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.5rem;
+      color: var(--cream);
+      box-shadow: 0 10px 50px rgba(44,26,14,0.3);
+      padding: 2rem;
+    }
+    .about-img-accent .big-num {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5vw, 4.5rem);
+      line-height: 1;
+      color: var(--terra-lt);
+    }
+    .about-img-accent .big-label {
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-align: center;
+      color: var(--blush);
+    }
+
+    .about-section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sage);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+    .about-section-label::before {
+      content: '';
+      width: 2rem;
+      height: 1px;
+      background: var(--sage);
+    }
+
+    .about-title {
+      font-size: clamp(2.2rem, 3.5vw, 3.4rem);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text {
+      color: var(--mocha);
+      font-size: 1.05rem;
+      max-width: 50ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+    .about-value {
+      padding: 1.25rem;
+      background: var(--white);
+      border-radius: 1rem;
+      border: 1px solid var(--cream-dk);
+    }
+    .about-value-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .about-value h4 { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.25rem; font-family: var(--font-body); }
+    .about-value p { font-size: 0.85rem; color: var(--mocha); line-height: 1.5; }
+
+    /* =============================
+       MENU HIGHLIGHTS
+    ============================== */
+    #menu {
+      padding: var(--section-pad) 0;
+      background: var(--espresso);
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #menu::before {
+      content: 'MENU';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-display);
+      font-size: clamp(8rem, 18vw, 22rem);
+      opacity: 0.04;
+      pointer-events: none;
+      white-space: nowrap;
+      color: var(--cream);
+    }
+
+    .menu-container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 5vw, 3rem);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: clamp(3rem, 5vw, 4.5rem);
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .section-label-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terra-lt);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .section-label-light::before {
+      content: '';
+      width: 2rem;
+      height: 1px;
+      background: var(--terra-lt);
+    }
+
+    .section-title-lg {
+      font-size: clamp(2.5rem, 4.5vw, 4rem);
+      line-height: 1.1;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .menu-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s;
+      cursor: default;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .menu-card.featured {
+      grid-row: span 2;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-card-image {
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(3rem, 6vw, 5rem);
+      position: relative;
+      overflow: hidden;
+    }
+    .menu-card.featured .menu-card-image {
+      aspect-ratio: 4/5;
+      flex: 1;
+    }
+
+    .menu-card-image-bg-1 { background: linear-gradient(135deg, #7A4B30 0%, #C4633A 100%); }
+    .menu-card-image-bg-2 { background: linear-gradient(135deg, #3D2515 0%, #7A4B30 100%); }
+    .menu-card-image-bg-3 { background: linear-gradient(135deg, #8A9E80 0%, #5A7A50 100%); }
+    .menu-card-image-bg-4 { background: linear-gradient(135deg, #C4633A 0%, #F2C9B0 100%); }
+
+    .menu-card-body {
+      padding: 1.5rem;
+    }
+    .menu-card-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terra-lt);
+      margin-bottom: 0.5rem;
+    }
+    .menu-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: var(--cream);
+    }
+    .menu-card p {
+      font-size: 0.9rem;
+      color: rgba(247,240,230,0.6);
+      line-height: 1.6;
+    }
+    .menu-card-price {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--terra-lt);
+      font-family: var(--font-display);
+    }
+
+    /* =============================
+       FLAVORS
+    ============================== */
+    #flavors {
+      padding: var(--section-pad) 0;
+      background: var(--cream);
+    }
+
+    .flavors-container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 5vw, 3rem);
+    }
+
+    .flavors-header {
+      text-align: center;
+      margin-bottom: clamp(3rem, 5vw, 4.5rem);
+    }
+    .flavors-header .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .flavors-header .section-label::before,
+    .flavors-header .section-label::after {
+      content: '';
+      width: 2rem;
+      height: 1px;
+      background: var(--terracotta);
+    }
+    .flavors-title {
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      color: var(--espresso);
+    }
+
+    .flavors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .flavor-pill {
+      background: var(--white);
+      border: 1.5px solid var(--cream-dk);
+      border-radius: 1rem;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+    .flavor-pill:hover {
+      border-color: var(--terracotta);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(196,99,58,0.12);
+    }
+    .flavor-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+    .flavor-name { font-family: var(--font-display); font-size: 1.05rem; color: var(--espresso); margin-bottom: 0.25rem; }
+    .flavor-desc { font-size: 0.8rem; color: var(--mocha); line-height: 1.5; }
+    .flavor-seasonal {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-size: 0.7rem;
+      background: var(--blush);
+      color: var(--terracotta);
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* =============================
+       TESTIMONIALS
+    ============================== */
+    #testimonials {
+      padding: var(--section-pad) 0;
+      background: var(--cream-dk);
+      overflow: hidden;
+    }
+
+    .testimonials-container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 5vw, 3rem);
+    }
+
+    .testimonials-header {
+      margin-bottom: clamp(3rem, 5vw, 4rem);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background: var(--white);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 2px 20px rgba(44,26,14,0.06);
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s;
+    }
+    .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(44,26,14,0.12);
+    }
+    .review-card:nth-child(2) { margin-top: 2rem; }
+
+    .review-stars {
+      color: var(--terracotta);
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 1rem;
+    }
+    .review-text {
+      font-size: 1rem;
+      color: var(--mocha);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+    .review-text::before { content: '\201C'; }
+    .review-text::after  { content: '\201D'; }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .review-avatar {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: var(--blush);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--terracotta);
+      flex-shrink: 0;
+    }
+    .review-name { font-weight: 500; font-size: 0.9rem; }
+    .review-occasion { font-size: 0.8rem; color: var(--mocha); }
+
+    /* =============================
+       CTA BANNER
+    ============================== */
+    #cta {
+      padding: var(--section-pad) 0;
+      background: var(--terracotta);
+      color: var(--white);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 50%, rgba(44,26,14,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .cta-container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 5vw, 3rem);
+      position: relative;
+    }
+    .cta-eyebrow {
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 1.25rem;
+    }
+    .cta-title {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      margin-bottom: 1.5rem;
+      color: var(--white);
+    }
+    .cta-sub {
+      font-size: 1.1rem;
+      opacity: 0.85;
+      margin-bottom: 2.5rem;
+      max-width: 50ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--white);
+      color: var(--terracotta);
+      padding: 1rem 2.5rem;
+      border-radius: 100px;
+      font-size: 1rem;
+      font-weight: 500;
+      font-family: var(--font-body);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.15);
+    }
+    .cta-btn:hover {
+      background: var(--espresso);
+      color: var(--cream);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 35px rgba(0,0,0,0.25);
+    }
+
+    /* =============================
+       NEWSLETTER
+    ============================== */
+    #newsletter {
+      padding: 4rem 0;
+      background: var(--espresso);
+    }
+
+    .newsletter-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 5vw, 3rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .newsletter-text h3 {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+    .newsletter-text p { font-size: 0.9rem; color: rgba(247,240,230,0.6); }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .newsletter-input {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 100px;
+      padding: 0.85rem 1.5rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--cream);
+      min-width: 260px;
+      transition: border-color 0.2s;
+    }
+    .newsletter-input::placeholder { color: rgba(247,240,230,0.45); }
+    .newsletter-input:focus {
+      outline: none;
+      border-color: var(--terra-lt);
+    }
+    .newsletter-btn {
+      background: var(--terracotta);
+      color: var(--white);
+      border: none;
+      border-radius: 100px;
+      padding: 0.85rem 1.75rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .newsletter-btn:hover {
+      background: var(--terra-lt);
+      transform: translateY(-1px);
+    }
+    .newsletter-success {
+      display: none;
+      color: var(--sage);
+      font-size: 0.9rem;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .newsletter-success.show { display: flex; }
+
+    /* =============================
+       CONTACT / FOOTER
+    ============================== */
+    #contact {
+      padding: var(--section-pad) 0 3rem;
+      background: var(--cream);
+    }
+
+    .contact-container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 5vw, 3rem);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: clamp(3rem, 7vw, 7rem);
+      margin-bottom: 5rem;
+      align-items: start;
+    }
+
+    .contact-form-wrap h2 {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      margin-bottom: 0.75rem;
+    }
+    .contact-form-wrap > p {
+      color: var(--mocha);
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--mocha);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--white);
+      border: 1.5px solid var(--cream-dk);
+      border-radius: 0.75rem;
+      padding: 0.85rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--espresso);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(196,99,58,0.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--espresso);
+      color: var(--cream);
+      border: none;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      margin-top: 0.5rem;
+    }
+    .form-submit:hover {
+      background: var(--terracotta);
+      transform: translateY(-1px);
+    }
+
+    .contact-info h3 {
+      font-size: 1.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .info-block {
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--cream-dk);
+    }
+    .info-block:last-child { border-bottom: none; }
+    .info-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--terracotta);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+    .info-value {
+      color: var(--espresso);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+    .social-link {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      background: var(--cream-dk);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: background 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .social-link:hover {
+      background: var(--terracotta);
+      transform: translateY(-2px);
+    }
+
+    /* Footer bar */
+    .footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2rem;
+      border-top: 1px solid var(--cream-dk);
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--espresso);
+    }
+    .footer-logo span { color: var(--terracotta); }
+    .footer-copy { font-size: 0.82rem; color: var(--mocha); }
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 0.82rem;
+      color: var(--mocha);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--terracotta); }
+
+    /* =============================
+       RESPONSIVE
+    ============================== */
+    @media (max-width: 1024px) {
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .menu-card.featured { grid-row: span 1; }
+      .flavors-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+
+      #hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 4rem;
+      }
+      .hero-visual {
+        height: 50vw;
+        min-height: 300px;
+        order: -1;
+      }
+      .hero-badge { left: 1rem; }
+
+      .about-container { grid-template-columns: 1fr; }
+      .about-img-accent { right: -1rem; bottom: -1rem; width: 45%; }
+      .about-values { grid-template-columns: 1fr; }
+
+      .menu-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .review-card:nth-child(2) { margin-top: 0; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .newsletter-input { min-width: 0; width: 100%; }
+      .newsletter-inner { flex-direction: column; }
+    }
+
+    @media (max-width: 480px) {
+      .flavors-grid { grid-template-columns: 1fr 1fr; }
+      .hero-btns { flex-direction: column; }
+      .section-header { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* =============================
+       PRINT / REDUCED MOTION
+    ============================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .cake-svg { animation: none; }
+      .marquee-inner { animation: none; }
+    }
+
+    @media print {
+      nav, .hero-visual, .marquee-strip { display: none; }
+      #hero { min-height: auto; grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- NAV -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo" aria-label="Crème & Co. home">Crème <span>&</span> Co.</a>
+    <ul class="nav-links" role="list">
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#flavors">Flavors</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact" class="nav-cta">Order Now</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile menu">
+    <a href="#about" onclick="closeMenu()">Our Story</a>
+    <a href="#menu" onclick="closeMenu()">Menu</a>
+    <a href="#flavors" onclick="closeMenu()">Flavors</a>
+    <a href="#testimonials" onclick="closeMenu()">Reviews</a>
+    <a href="#contact" onclick="closeMenu()">Order Now</a>
+  </div>
+
+  <main id="main-content">
+
+    <!-- HERO -->
+    <section id="hero" aria-labelledby="hero-heading">
+      <div class="hero-content">
+        <p class="hero-eyebrow reveal">Artisan Cake Studio</p>
+        <h1 id="hero-heading" class="hero-title reveal reveal-delay-1">
+          Cakes made for <em>life's sweetest</em> moments
+        </h1>
+        <p class="hero-sub reveal reveal-delay-2">
+          Bespoke celebration cakes, seasonal tarts, and hand-decorated confections — each one crafted with care, love, and only the finest ingredients.
+        </p>
+        <div class="hero-btns reveal reveal-delay-3">
+          <a href="#contact" class="btn-primary">Order Your Cake →</a>
+          <a href="#menu" class="btn-ghost">View Our Menu</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-illustration">
+          <!-- Inline SVG Cake Illustration -->
+          <svg class="cake-svg" viewBox="0 0 320 380" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrated layered cake">
+            <!-- Plate -->
+            <ellipse cx="160" cy="340" rx="130" ry="16" fill="#B8520A" opacity="0.3"/>
+            <!-- Bottom tier -->
+            <rect x="60" y="260" width="200" height="70" rx="14" fill="#C4633A"/>
+            <rect x="60" y="260" width="200" height="18" rx="8" fill="#D9845E"/>
+            <!-- Frosting drips bottom -->
+            <path d="M80 268 Q90 255 100 268 Q110 255 120 268 Q130 255 140 268 Q150 255 160 268 Q170 255 180 268 Q190 255 200 268 Q210 255 220 268" stroke="#F7F0E6" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <!-- Middle tier -->
+            <rect x="90" y="190" width="140" height="70" rx="12" fill="#D9845E"/>
+            <rect x="90" y="190" width="140" height="16" rx="7" fill="#E8A07A"/>
+            <!-- Frosting drips middle -->
+            <path d="M105 198 Q115 186 125 198 Q135 186 145 198 Q155 186 165 198 Q175 186 185 198 Q195 186 205 198 Q215 186 215 198" stroke="#F7F0E6" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <!-- Top tier -->
+            <rect x="115" y="125" width="90" height="65" rx="10" fill="#E8A07A"/>
+            <rect x="115" y="125" width="90" height="14" rx="6" fill="#F2C9B0"/>
+            <!-- Frosting drips top -->
+            <path d="M128 132 Q138 121 148 132 Q158 121 168 132 Q178 121 188 132" stroke="#F7F0E6" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <!-- Flower decorations bottom tier -->
+            <circle cx="95" cy="295" r="7" fill="#F2C9B0"/>
+            <circle cx="95" cy="295" r="3" fill="#C4633A"/>
+            <circle cx="225" cy="295" r="7" fill="#F2C9B0"/>
+            <circle cx="225" cy="295" r="3" fill="#C4633A"/>
+            <!-- Flower decorations middle tier -->
+            <circle cx="115" cy="225" r="6" fill="#F7F0E6"/>
+            <circle cx="115" cy="225" r="2.5" fill="#C4633A"/>
+            <circle cx="205" cy="225" r="6" fill="#F7F0E6"/>
+            <circle cx="205" cy="225" r="2.5" fill="#C4633A"/>
+            <!-- Candles -->
+            <rect x="145" y="95" width="8" height="32" rx="4" fill="#F2C9B0"/>
+            <rect x="167" y="100" width="8" height="27" rx="4" fill="#8A9E80"/>
+            <!-- Flames -->
+            <ellipse cx="149" cy="90" rx="5" ry="8" fill="#FFA040" opacity="0.9"/>
+            <ellipse cx="149" cy="88" rx="3" ry="5" fill="#FFD080"/>
+            <ellipse cx="171" cy="95" rx="5" ry="8" fill="#FFA040" opacity="0.9"/>
+            <ellipse cx="171" cy="93" rx="3" ry="5" fill="#FFD080"/>
+            <!-- Stars/sparkles -->
+            <text x="46" y="180" font-size="18" fill="#C4633A" opacity="0.6">✦</text>
+            <text x="258" y="220" font-size="14" fill="#C4633A" opacity="0.5">✦</text>
+            <text x="50" y="290" font-size="10" fill="#C4633A" opacity="0.4">✦</text>
+          </svg>
+        </div>
+
+        <div class="hero-badge reveal reveal-delay-4">
+          <div class="hero-badge-icon" aria-hidden="true">🏅</div>
+          <div class="hero-badge-text">
+            <strong>Best Artisan Bakery</strong>
+            Local Choice Awards 2024
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="hero-scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-inner">
+        <!-- Doubled for seamless loop -->
+        <span class="marquee-item"><span class="marquee-dot"></span>Custom Celebration Cakes</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Seasonal Tarts &amp; Pastries</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Wedding &amp; Anniversary Tiers</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Gluten-Free Options Available</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Locally Sourced Ingredients</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Free Tasting Consultations</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Custom Celebration Cakes</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Seasonal Tarts &amp; Pastries</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Wedding &amp; Anniversary Tiers</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Gluten-Free Options Available</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Locally Sourced Ingredients</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Free Tasting Consultations</span>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="about-container">
+        <div class="about-visual reveal">
+          <div class="about-img-main" role="img" aria-label="Baker at work in the studio">
+            <svg width="160" height="160" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <circle cx="80" cy="55" r="32" fill="#E8A07A"/>
+              <path d="M40 140 Q40 100 80 98 Q120 100 120 140" fill="#C4633A"/>
+              <ellipse cx="80" cy="50" rx="20" ry="22" fill="#F2C9B0"/>
+              <path d="M60 45 Q80 35 100 45" stroke="#C4633A" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <!-- Chef hat -->
+              <ellipse cx="80" cy="28" rx="22" ry="8" fill="#F7F0E6"/>
+              <rect x="64" y="10" width="32" height="20" rx="16" fill="white"/>
+            </svg>
+          </div>
+          <div class="about-img-accent" aria-label="7 years of experience">
+            <span class="big-num">7+</span>
+            <span class="big-label">Years crafting joy, one cake at a time</span>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <p class="about-section-label reveal">Our Story</p>
+          <h2 id="about-heading" class="about-title reveal reveal-delay-1">
+            Baked with intention,<br><em>served with love</em>
+          </h2>
+          <p class="about-text reveal reveal-delay-2">
+            Crème & Co. was born in a small home kitchen in 2017, when founder Amélie Rousseau started baking custom cakes for friends and neighbors. What began as a hobby quickly grew into something more — a studio dedicated to the belief that every celebration deserves a cake that's as beautiful as it is delicious.
+          </p>
+          <p class="about-text reveal reveal-delay-3">
+            Today, we create bespoke cakes for birthdays, weddings, graduations, and every milestone in between. Each recipe is tested dozens of times. Each decoration is placed by hand. Each order is personal.
+          </p>
+
+          <div class="about-values">
+            <div class="about-value reveal reveal-delay-1">
+              <div class="about-value-icon" aria-hidden="true">🌾</div>
+              <h4>Local Ingredients</h4>
+              <p>Sourced from farmers within 80 miles of our studio.</p>
+            </div>
+            <div class="about-value reveal reveal-delay-2">
+              <div class="about-value-icon" aria-hidden="true">🎨</div>
+              <h4>Handcrafted Design</h4>
+              <p>Every detail drawn, painted, or sculpted by our team.</p>
+            </div>
+            <div class="about-value reveal reveal-delay-3">
+              <div class="about-value-icon" aria-hidden="true">🌿</div>
+              <h4>Dietary Options</h4>
+              <p>Gluten-free, vegan, and nut-free options always available.</p>
+            </div>
+            <div class="about-value reveal reveal-delay-4">
+              <div class="about-value-icon" aria-hidden="true">📦</div>
+              <h4>Careful Delivery</h4>
+              <p>Temperature-controlled delivery to your door.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU HIGHLIGHTS -->
+    <section id="menu" aria-labelledby="menu-heading">
+      <div class="menu-container">
+        <div class="section-header">
+          <div>
+            <p class="section-label-light reveal">What We Make</p>
+            <h2 id="menu-heading" class="section-title-lg reveal reveal-delay-1">
+              Our signature<br><em>creations</em>
+            </h2>
+          </div>
+          <a href="#contact" class="btn-primary reveal reveal-delay-2" style="background: var(--terra-lt);">See Full Menu →</a>
+        </div>
+
+        <div class="menu-grid" role="list">
+          <article class="menu-card featured reveal" role="listitem">
+            <div class="menu-card-image menu-card-image-bg-1" aria-label="Celebration Cake">
+              <svg width="120" height="150" viewBox="0 0 120 150" fill="none" aria-hidden="true">
+                <rect x="20" y="90" width="80" height="45" rx="8" fill="rgba(255,255,255,0.2)"/>
+                <rect x="30" y="60" width="60" height="40" rx="6" fill="rgba(255,255,255,0.25)"/>
+                <rect x="40" y="35" width="40" height="32" rx="5" fill="rgba(255,255,255,0.3)"/>
+                <rect x="54" y="15" width="6" height="22" rx="3" fill="#F2C9B0"/>
+                <ellipse cx="57" cy="12" rx="4" ry="6" fill="#FFA040" opacity="0.9"/>
+              </svg>
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Bestseller</p>
+              <h3>Celebration Layer Cake</h3>
+              <p>Our signature three-tier, with vanilla buttercream, seasonal fruit compote, and hand-painted florals.</p>
+              <span class="menu-card-price">From £85</span>
+            </div>
+          </article>
+
+          <article class="menu-card reveal reveal-delay-1" role="listitem">
+            <div class="menu-card-image menu-card-image-bg-2" aria-label="Wedding Cake">
+              <span style="font-size:3.5rem" aria-hidden="true">💍</span>
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Premium</p>
+              <h3>Wedding Tier</h3>
+              <p>Elegant multi-tier cakes designed collaboratively for your most special day.</p>
+              <span class="menu-card-price">From £280</span>
+            </div>
+          </article>
+
+          <article class="menu-card reveal reveal-delay-2" role="listitem">
+            <div class="menu-card-image menu-card-image-bg-3" aria-label="Seasonal Tart">
+              <span style="font-size:3.5rem" aria-hidden="true">🍓</span>
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Seasonal</p>
+              <h3>Fruit Tarts</h3>
+              <p>Crisp pastry shells with silky curd and the finest seasonal fruit — weekly changing.</p>
+              <span class="menu-card-price">From £18</span>
+            </div>
+          </article>
+
+          <article class="menu-card reveal reveal-delay-3" role="listitem">
+            <div class="menu-card-image menu-card-image-bg-4" aria-label="Cupcake Box">
+              <span style="font-size:3.5rem" aria-hidden="true">🧁</span>
+            </div>
+            <div class="menu-card-body">
+              <p class="menu-card-tag">Gift Sets</p>
+              <h3>Cupcake Boxes</h3>
+              <p>Boxes of six or twelve, decorated to match your theme and wrapped to impress.</p>
+              <span class="menu-card-price">From £28</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLAVORS -->
+    <section id="flavors" aria-labelledby="flavors-heading">
+      <div class="flavors-container">
+        <header class="flavors-header">
+          <p class="section-label reveal">Flavors</p>
+          <h2 id="flavors-heading" class="flavors-title reveal reveal-delay-1">Taste your way through our collection</h2>
+        </header>
+
+        <div class="flavors-grid" role="list">
+          <div class="flavor-pill reveal" role="listitem">
+            <div class="flavor-icon" aria-hidden="true">🍋</div>
+            <p class="flavor-name">Lemon Verbena</p>
+            <p class="flavor-desc">Bright citrus with fragrant verbena buttercream</p>
+          </div>
+          <div class="flavor-pill reveal reveal-delay-1" role="listitem">
+            <div class="flavor-icon" aria-hidden="true">🍫</div>
+            <p class="flavor-name">Valrhona Chocolate</p>
+            <p class="flavor-desc">Deep, complex dark chocolate ganache</p>
+          </div>
+          <div class="flavor-pill reveal reveal-delay-2" role="listitem">
+            <div class="flavor-icon" aria-hidden="true">🌸</div>
+            <p class="flavor-name">Rose & Pistachio</p>
+            <p class="flavor-desc">Rosewater sponge with salted pistachio cream</p>
+            <span class="flavor-seasonal">Spring Special</span>
+          </div>
+          <div class="flavor-pill reveal reveal-delay-3" role="listitem">
+            <div class="flavor-icon" aria-hidden="true">🍦</div>
+            <p class="flavor-name">Madagascan Vanilla</p>
+            <p class="flavor-desc">Classic, pure, impossibly fragrant</p>
+          </div>
+          <div class="flavor-pill reveal" role="listitem">
+            <div class="flavor-icon" aria-hidden="true">☕</div>
+            <p class="flavor-name">Espresso & Walnut</p>
+            <p class="flavor-desc">Bold coffee sponge with brown butter frosting</p>
+          </div>
+          <div class="flavor-pill reveal reveal-delay-1" role="listitem">
+            <div class="flavor-icon" aria-hidden="true">🍑</div>
+            <p class="flavor-name">Peach Melba</p>
+            <p class="flavor-desc">Stone fruit compote with cream diplomat</p>
+            <span class="flavor-seasonal">Summer Special</span>
+          </div>
+          <div class="flavor-pill reveal reveal-delay-2" role="listitem">
+            <div class="flavor-icon" aria-hidden="true">🌿</div>
+            <p class="flavor-name">Matcha & Yuzu</p>
+            <p class="flavor-desc">Japanese-inspired sponge with yuzu curd</p>
+          </div>
+          <div class="flavor-pill reveal reveal-delay-3" role="listitem">
+            <div class="flavor-icon" aria-hidden="true">🍁</div>
+            <p class="flavor-name">Maple & Spice</p>
+            <p class="flavor-desc">Warm autumnal notes with maple cream</p>
+            <span class="flavor-seasonal">Autumn Special</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" aria-labelledby="testimonials-heading">
+      <div class="testimonials-container">
+        <header class="testimonials-header">
+          <p class="about-section-label reveal">Reviews</p>
+          <h2 id="testimonials-heading" class="about-title reveal reveal-delay-1">What our customers say</h2>
+        </header>
+
+        <div class="reviews-grid" role="list">
+          <article class="review-card reveal" role="listitem">
+            <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="review-text">The wedding cake was an absolute dream. Amélie worked with our vision patiently and the result was beyond anything we could have imagined. Our guests are still talking about it.</p>
+            <div class="review-author">
+              <div class="review-avatar" aria-hidden="true">S</div>
+              <div>
+                <p class="review-name">Sophie & James T.</p>
+                <p class="review-occasion">Wedding Cake, June 2024</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card reveal reveal-delay-1" role="listitem">
+            <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="review-text">I've ordered birthday cakes here three years running. The Rose & Pistachio is unlike anything you'll find anywhere else. Beautifully packaged and always on time.</p>
+            <div class="review-author">
+              <div class="review-avatar" aria-hidden="true">M</div>
+              <div>
+                <p class="review-name">Maya L.</p>
+                <p class="review-occasion">Birthday Cakes, repeat customer</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card reveal reveal-delay-2" role="listitem">
+            <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="review-text">As someone with a serious gluten intolerance, finding a bakery that takes it seriously — without compromising on taste — has been life-changing. The chocolate cake is incredible.</p>
+            <div class="review-author">
+              <div class="review-avatar" aria-hidden="true">R</div>
+              <div>
+                <p class="review-name">Rahul K.</p>
+                <p class="review-occasion">Gluten-Free Celebration Cake</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section id="cta" aria-labelledby="cta-heading">
+      <div class="cta-container">
+        <p class="cta-eyebrow reveal">Ready to order?</p>
+        <h2 id="cta-heading" class="cta-title reveal reveal-delay-1">
+          Let's make something <em>unforgettable</em>
+        </h2>
+        <p class="cta-sub reveal reveal-delay-2">
+          Every great cake starts with a conversation. Tell us about your occasion and we'll bring your vision to life.
+        </p>
+        <a href="#contact" class="cta-btn reveal reveal-delay-3">Start Your Order →</a>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section id="newsletter" aria-labelledby="newsletter-heading">
+      <div class="newsletter-inner">
+        <div class="newsletter-text">
+          <h3 id="newsletter-heading">Sweet news in your inbox</h3>
+          <p>New flavors, seasonal specials, and behind-the-scenes peeks. No spam, ever.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form" novalidate aria-label="Newsletter signup">
+          <input type="email" class="newsletter-input" placeholder="your@email.com" aria-label="Email address" required autocomplete="email" />
+          <button type="submit" class="newsletter-btn">Subscribe</button>
+          <div class="newsletter-success" role="status" aria-live="polite" id="newsletter-success">
+            <span aria-hidden="true">✓</span> You're on the list!
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="contact-container">
+        <div class="contact-grid">
+          <div class="contact-form-wrap">
+            <p class="about-section-label reveal">Get in Touch</p>
+            <h2 id="contact-heading" class="reveal reveal-delay-1">Place your order</h2>
+            <p class="reveal reveal-delay-2">Tell us about your event and we'll get back to you within 24 hours to discuss details, tasting, and pricing.</p>
+
+            <form id="order-form" novalidate aria-label="Order enquiry form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fname">First Name</label>
+                  <input type="text" id="fname" name="fname" placeholder="Amélie" autocomplete="given-name" required />
+                </div>
+                <div class="form-group">
+                  <label for="lname">Last Name</label>
+                  <input type="text" id="lname" name="lname" placeholder="Rousseau" autocomplete="family-name" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="occasion">Occasion</label>
+                  <select id="occasion" name="occasion" required>
+                    <option value="" disabled selected>Select occasion</option>
+                    <option>Birthday</option>
+                    <option>Wedding</option>
+                    <option>Anniversary</option>
+                    <option>Graduation</option>
+                    <option>Corporate</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="date">Event Date</label>
+                  <input type="date" id="date" name="date" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="message">Tell us more</label>
+                <textarea id="message" name="message" placeholder="Number of guests, flavor preferences, design inspiration, dietary needs..."></textarea>
+              </div>
+              <button type="submit" class="form-submit reveal">Send Enquiry →</button>
+            </form>
+          </div>
+
+          <div class="contact-info reveal reveal-delay-2">
+            <h3>Visit the Studio</h3>
+
+            <div class="info-block">
+              <p class="info-label">Address</p>
+              <p class="info-value">14 Pâtisserie Lane<br>Marylebone, London W1U 4JQ</p>
+            </div>
+            <div class="info-block">
+              <p class="info-label">Studio Hours</p>
+              <p class="info-value">
+                Mon – Fri: 9am – 6pm<br>
+                Saturday: 9am – 4pm<br>
+                Sunday: By appointment only
+              </p>
+            </div>
+            <div class="info-block">
+              <p class="info-label">Contact</p>
+              <p class="info-value">
+                <a href="mailto:hello@cremeandco.com" style="color: var(--terracotta)">hello@cremeandco.com</a><br>
+                <a href="tel:+442071234567" style="color: var(--terracotta)">+44 (0) 207 123 4567</a>
+              </p>
+            </div>
+            <div class="info-block">
+              <p class="info-label">Follow Along</p>
+              <div class="social-links" role="list">
+                <a href="#" class="social-link" aria-label="Instagram" title="Instagram" role="listitem">📸</a>
+                <a href="#" class="social-link" aria-label="Pinterest" title="Pinterest" role="listitem">📌</a>
+                <a href="#" class="social-link" aria-label="Facebook" title="Facebook" role="listitem">📘</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer bar -->
+        <div class="footer-bar">
+          <a href="#hero" class="footer-logo">Crème <span>&</span> Co.</a>
+          <p class="footer-copy">© 2025 Crème & Co. All rights reserved.</p>
+          <ul class="footer-links" role="list">
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Allergen Info</a></li>
+            <li><a href="#">Delivery Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =============================
+    // NAV SCROLL BEHAVIOR
+    // =============================
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    // =============================
+    // MOBILE MENU
+    // =============================
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.contains('open');
+      mobileMenu.classList.toggle('open', !isOpen);
+      hamburger.classList.toggle('open', !isOpen);
+      hamburger.setAttribute('aria-expanded', String(!isOpen));
+      document.body.style.overflow = isOpen ? '' : 'hidden';
+    });
+
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) closeMenu();
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Trigger hero reveals immediately
+    document.querySelectorAll('#hero .reveal').forEach(el => {
+      setTimeout(() => el.classList.add('visible'), 100);
+    });
+
+    // =============================
+    // NEWSLETTER FORM
+    // =============================
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = e.target.querySelector('input[type="email"]');
+      const success = document.getElementById('newsletter-success');
+      if (input.value && input.validity.valid) {
+        input.style.display = 'none';
+        e.target.querySelector('button').style.display = 'none';
+        success.classList.add('show');
+        // In production: POST to your email service here
+      }
+    });
+
+    // =============================
+    // ORDER FORM
+    // =============================
+    document.getElementById('order-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = '✓ Enquiry Sent!';
+      btn.style.background = 'var(--sage)';
+      btn.disabled = true;
+      // In production: POST to your backend / Netlify Forms / Formspree
+    });
+
+    // =============================
+    // SMOOTH ACTIVE NAV (optional enhancement)
+    // =============================
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    const activeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.style.color = link.getAttribute('href') === '#' + entry.target.id
+              ? 'var(--terracotta)' : '';
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(s => activeObserver.observe(s));
+  </script>
+</body>
+</html>
